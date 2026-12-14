@@ -20,10 +20,21 @@ class LeadWorkflowTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Punya rasa ingin tahu tentang')
+            ->assertSee('Kenali Program Studi')
+            ->assertSee('Mengenal bidang Teknik Informatika')
+            ->assertSee('Aplikasi dan perangkat lunak')
+            ->assertSee('Halaman ini menyajikan informasi awal')
             ->assertSee('Minta informasi PMB')
             ->assertSee('/daftar')
-            ->assertSee('bukan proses pendaftaran mahasiswa resmi');
+            ->assertSee('Bagaimana alurnya?')
+            ->assertSee('Kontak ditinjau')
+            ->assertSee('Pertanyaan yang sering diajukan')
+            ->assertSee('Apakah formulir minat ini merupakan pendaftaran mahasiswa?')
+            ->assertDontSee('prototipe')
+            ->assertDontSee('data contoh')
+            ->assertDontSee('kanal resmi')
+            ->assertDontSee('Mulai dari bertanya')
+            ->assertSee('bukan merupakan pendaftaran mahasiswa');
     }
 
     public function test_database_seeder_can_be_run_more_than_once(): void
@@ -42,8 +53,14 @@ class LeadWorkflowTest extends TestCase
         $admin = User::factory()->create(['role' => 'admin']);
         $secondAdmin = User::factory()->create(['role' => 'admin']);
 
-        $this->post(route('leads.store'), $this->validLeadData())
-            ->assertRedirect(route('leads.thanks', ['duplicate' => false]));
+        $this->followingRedirects()
+            ->post(route('leads.store'), $this->validLeadData())
+            ->assertOk()
+            ->assertSee('<dialog class="success-dialog"', false)
+            ->assertSee('Data minat berhasil dikirim')
+            ->assertSee('Data minatmu sudah masuk')
+            ->assertDontSee('NOTIFIKASI SISTEM / PMB')
+            ->assertDontSee('BASIS DATA');
 
         $this->assertDatabaseHas('leads', [
             'name' => 'Nadia Putri',
@@ -68,11 +85,12 @@ class LeadWorkflowTest extends TestCase
             'phone_normalized' => '081234567890',
         ]);
 
-        $this->post(route('leads.store'), $this->validLeadData([
+        $this->followingRedirects()->post(route('leads.store'), $this->validLeadData([
             'phone' => '+62 812-3456-7890',
             'email' => 'nadia.lain@example.test',
         ]))
-            ->assertRedirect(route('leads.thanks', ['duplicate' => true]));
+            ->assertOk()
+            ->assertSee('Kontak ini sudah tercatat sebelumnya.');
 
         $this->assertDatabaseHas('leads', [
             'email' => 'nadia.lain@example.test',
@@ -87,11 +105,13 @@ class LeadWorkflowTest extends TestCase
             'phone_normalized' => '081200000010',
         ]);
 
-        $this->post(route('leads.store'), $this->validLeadData([
+        $this->followingRedirects()->post(route('leads.store'), $this->validLeadData([
             'phone' => '081200000011',
             'email' => 'email-duplicate@example.test',
         ]))
-            ->assertRedirect(route('leads.thanks', ['duplicate' => true]));
+            ->assertOk()
+            ->assertSee('Data minat sudah tercatat')
+            ->assertSee('Staf akan meninjau data agar tidak terjadi kontak ganda.');
 
         $this->assertDatabaseHas('leads', [
             'phone_normalized' => '081200000011',

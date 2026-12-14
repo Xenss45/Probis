@@ -4,7 +4,7 @@
             <div>
                 <p class="text-sm font-semibold text-blue-700">Area admin</p>
                 <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">Daftar leads</h1>
-                <p class="mt-1 text-sm text-slate-500">Tinjau kontak dan lanjutkan tindak lanjut sesuai status.</p>
+                <p class="mt-1 text-base text-slate-500">Tinjau kontak dan lanjutkan tindak lanjut sesuai status.</p>
             </div>
             <a href="{{ route('dashboard') }}" class="text-sm font-semibold text-blue-700 hover:text-blue-900">Lihat rekap →</a>
         </div>
@@ -46,14 +46,14 @@
             @endif
         </form>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-slate-500">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-sm text-slate-500">
             <span>{{ $leads->total() }} leads ditemukan</span>
             <span>Urutan: terbaru</span>
         </div>
 
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
-                <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <table class="min-w-full divide-y divide-slate-200 text-left text-base">
+                <thead class="bg-slate-50 text-sm font-semibold uppercase tracking-wide text-slate-500">
                     <tr>
                         <th scope="col" class="whitespace-nowrap px-4 py-3">ID</th>
                         <th scope="col" class="min-w-52 px-4 py-3">Nama</th>
@@ -71,7 +71,7 @@
                             <td class="whitespace-nowrap px-4 py-3.5 text-slate-500">#{{ $lead->id }}</td>
                             <td class="px-4 py-3.5">
                                 <span class="block font-semibold text-slate-900">{{ $lead->name }}</span>
-                                <span class="mt-0.5 block text-xs text-slate-500">{{ $lead->prodi }} · {{ $lead->source }}</span>
+                                <span class="mt-0.5 block text-sm text-slate-500">{{ $lead->prodi }} · {{ $lead->source }}</span>
                             </td>
                             <td class="whitespace-nowrap px-4 py-3.5 text-slate-700">{{ $lead->phone }}</td>
                             <td class="whitespace-nowrap px-4 py-3.5 text-slate-600">{{ $lead->created_at->format('d/m/Y H:i') }}</td>

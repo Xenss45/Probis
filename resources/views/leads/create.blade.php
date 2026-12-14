@@ -27,6 +27,7 @@
         </section>
 
         <section class="form-card" aria-labelledby="form-title">
+            <span class="form-kicker">FORMULIR / MINAT / 01</span>
             <h2 class="form-heading" id="form-title">Formulir minat</h2>
             <p class="form-subtitle">Isi data berikut agar kami bisa menghubungimu.</p>
 
@@ -89,4 +90,49 @@
             </form>
         </section>
     </div>
+
+    @if ($submissionResult)
+        @php($duplicate = $submissionResult['duplicate'])
+        <dialog class="success-dialog" id="submission-dialog" aria-labelledby="submission-title" aria-describedby="submission-description">
+            <div class="success-dialog-shell">
+                <div class="success-dialog-top">
+                    <span class="success-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <form method="dialog">
+                        <button class="success-close" type="submit" aria-label="Tutup konfirmasi">×</button>
+                    </form>
+                </div>
+
+                <h2 class="success-title" id="submission-title">{{ $duplicate ? 'Data minat sudah tercatat' : 'Data minat berhasil dikirim' }}</h2>
+                <p class="success-description" id="submission-description">
+                    @if ($duplicate)
+                        Kontak ini sudah tercatat sebelumnya. Staf akan meninjau data agar tidak terjadi kontak ganda.
+                    @else
+                        Data minatmu sudah masuk. Staf Administrasi Universitas XY akan meninjau dan menghubungimu.
+                    @endif
+                </p>
+
+                <div class="success-actions">
+                    <form method="dialog">
+                        <button class="success-done" type="submit" autofocus>Tutup</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
+        <script>
+            (() => {
+                const dialog = document.getElementById('submission-dialog');
+                if (!(dialog instanceof HTMLDialogElement)) return;
+
+                dialog.showModal();
+                dialog.addEventListener('click', (event) => {
+                    if (event.target === dialog) dialog.close();
+                });
+                dialog.addEventListener('close', () => {
+                    document.querySelector('.submit-button')?.focus();
+                });
+            })();
+        </script>
+    @endif
 @endsection

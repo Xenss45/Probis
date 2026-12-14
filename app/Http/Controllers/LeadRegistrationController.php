@@ -25,6 +25,7 @@ class LeadRegistrationController extends Controller
         return view('leads.create', [
             'sources' => $sources,
             'selectedSource' => $source ?? ($requestedSource !== '' ? 'Lainnya' : ''),
+            'submissionResult' => session('lead_submission'),
         ]);
     }
 
@@ -63,13 +64,8 @@ class LeadRegistrationController extends Controller
             new NewLeadNotification($lead)
         );
 
-        return to_route('leads.thanks', ['duplicate' => $duplicate]);
-    }
-
-    public function thanks(): View
-    {
-        return view('leads.thanks', [
-            'duplicate' => request()->boolean('duplicate'),
+        return to_route('leads.create')->with('lead_submission', [
+            'duplicate' => $duplicate,
         ]);
     }
 }

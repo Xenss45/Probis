@@ -9,20 +9,20 @@
         </div>
     </x-slot>
 
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(280px,.7fr)]">
-        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" aria-labelledby="data-lead">
+    <div class="grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(280px,.7fr)]">
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="data-lead">
             <h2 id="data-lead" class="text-lg font-bold text-slate-900">Informasi calon mahasiswa</h2>
-            <dl class="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2">
-                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Nama</dt><dd class="mt-1 font-semibold text-slate-900">{{ $lead->name }}</dd></div>
-                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Nomor HP</dt><dd class="mt-1 font-semibold text-slate-900">{{ $lead->phone }}</dd></div>
-                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Email</dt><dd class="mt-1 break-all font-medium text-slate-800">{{ $lead->email }}</dd></div>
-                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Program studi</dt><dd class="mt-1 font-medium text-slate-800">{{ $lead->prodi }}</dd></div>
-                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Sumber iklan</dt><dd class="mt-1 font-medium text-slate-800">{{ $lead->source }}</dd></div>
-                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Waktu form diisi</dt><dd class="mt-1 font-medium text-slate-800">{{ $lead->created_at->format('d/m/Y H:i') }}</dd></div>
-                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Waktu dihubungi</dt><dd class="mt-1 font-medium text-slate-800">{{ $lead->contacted_at?->format('d/m/Y H:i') ?? 'Belum dihubungi' }}</dd></div>
-                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Waktu respons</dt><dd class="mt-1 font-medium text-slate-800">{{ $lead->response_minutes !== null ? $lead->response_minutes.' menit' : 'Belum tercatat' }}</dd></div>
+            <dl class="mt-4 grid gap-x-5 gap-y-4 sm:grid-cols-2">
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Nama</dt><dd class="mt-1 text-base font-semibold text-slate-900">{{ $lead->name }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Nomor HP</dt><dd class="mt-1 text-base font-semibold text-slate-900">{{ $lead->phone }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Email</dt><dd class="mt-1 break-all text-base font-medium text-slate-800">{{ $lead->email }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Program studi</dt><dd class="mt-1 text-base font-medium text-slate-800">{{ $lead->prodi }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Sumber iklan</dt><dd class="mt-1 text-base font-medium text-slate-800">{{ $lead->source }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Waktu form diisi</dt><dd class="mt-1 text-base font-medium text-slate-800">{{ $lead->created_at->format('d/m/Y H:i') }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Waktu dihubungi</dt><dd class="mt-1 text-base font-medium text-slate-800">{{ $lead->contacted_at?->format('d/m/Y H:i') ?? 'Belum dihubungi' }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Waktu respons</dt><dd class="mt-1 text-base font-medium text-slate-800">{{ $lead->response_minutes !== null ? $lead->response_minutes.' menit' : 'Belum tercatat' }}</dd></div>
                 @if ($lead->contacted_by)
-                    <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Dihubungi oleh</dt><dd class="mt-1 font-medium text-slate-800">{{ $lead->contactedBy?->name ?? 'Pengguna tidak tersedia' }}</dd></div>
+                    <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Dihubungi oleh</dt><dd class="mt-1 text-base font-medium text-slate-800">{{ $lead->contactedBy?->name ?? 'Pengguna tidak tersedia' }}</dd></div>
                 @endif
                 @if ($lead->note)
                     <div class="sm:col-span-2"><dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Catatan kontak</dt><dd class="mt-1 whitespace-pre-line text-slate-800">{{ $lead->note }}</dd></div>
@@ -30,7 +30,7 @@
             </dl>
         </section>
 
-        <aside class="space-y-5">
+        <aside class="space-y-4">
             <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" aria-labelledby="tindakan-title">
                 <h2 id="tindakan-title" class="text-lg font-bold text-slate-900">Tindakan</h2>
                 <div class="mt-4 space-y-3">

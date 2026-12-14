@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'landing')->name('home');
 Route::get('/daftar', [LeadRegistrationController::class, 'create'])->name('leads.create');
 Route::post('/daftar', [LeadRegistrationController::class, 'store'])->name('leads.store');
-Route::get('/daftar/terima-kasih', [LeadRegistrationController::class, 'thanks'])->name('leads.thanks');
 
 Route::middleware(['auth', 'role:admin,viewer'])->group(function () {
     Route::get('/rekap', [ReportController::class, 'index'])->name('dashboard');
